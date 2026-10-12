@@ -24,3 +24,14 @@ def test_empty_log(tmp_path):
     assert result["ERROR"] == 0
     assert result["WARN"] == 0
     assert result["INFO"] == 0
+
+
+def test_error_word_in_message_is_not_an_error(tmp_path):
+    log = tmp_path / "tricky.log"
+    log.write_text("2026-10-12 08:00:01 INFO  No ERROR detected\n")
+    assert analyze_log(str(log)) == {"INFO": 1, "WARN": 0, "ERROR": 0}
+
+def test_blank_line(tmp_path):
+    log = tmp_path / "blank.log"
+    log.write_text("2026-10-12 08:00:01 INFO  Robot started\n\n2026-10-12 08:00:05 ERROR Sensor timeout\n")
+    assert analyze_log(str(log)) == {"INFO": 1, "WARN": 0, "ERROR": 1}

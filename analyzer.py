@@ -5,10 +5,16 @@ def analyze_log(file_path):
 
     with open(file_path) as file:
         for line in file:
-            if "ERROR" in line:
-                print(line.strip())
+            parts = line.split()
+
+            if len(parts) <= 2:
+                continue 
+            
+            level = parts[2]
+
+            if level == "ERROR":
                 error_count += 1
-            elif "WARN" in line:
+            elif level == "WARN":
                 warn_count += 1
             else:
                 info_count += 1
