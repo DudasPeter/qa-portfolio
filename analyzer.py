@@ -16,4 +16,8 @@ def analyze_log(file_path):
     return {"INFO": info_count, "WARN": warn_count, "ERROR": error_count}
 
 
-print(analyze_log("sample.log"))
+if __name__ == "__main__":
+    print(analyze_log("sample.log"))
+
+#checking empty log file output should be {'INFO': 0, 'WARN': 0, 'ERROR': 0}
+print(analyze_log("empty.log"))
