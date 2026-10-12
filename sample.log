@@ -1,0 +1,8 @@
+2026-10-12 08:00:01 INFO  Robot R1 started
+2026-10-12 08:00:05 INFO  Battery level 92%
+2026-10-12 08:01:12 WARN  Wheel motor temperature high
+2026-10-12 08:02:30 ERROR Lidar sensor timeout
+2026-10-12 08:02:31 INFO  Retrying lidar connection
+2026-10-12 08:02:35 ERROR Lidar sensor timeout
+2026-10-12 08:03:10 INFO  Lidar connection restored
+2026-10-12 08:05:44 ERROR Navigation path blocked
