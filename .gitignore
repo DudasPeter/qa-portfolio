@@ -1,3 +1,6 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+playwright-saucedemo/.venv/
+playwright-saucedemo/reports/
+playwright-saucedemo/test-results/
