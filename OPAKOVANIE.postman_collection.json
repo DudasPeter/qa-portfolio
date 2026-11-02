@@ -1,0 +1,723 @@
+{
+  "info": {
+    "_postman_id": "bc2e3fb3-ca87-496a-9a22-a6c976c770ec",
+    "name": "OPAKOVANIE",
+    "description": "**VARIABLES**\n\n- klasické premenné, definujeme ich na collection levely\n    \n- !!!POZOR!!! ak pracujeme v nejakom enviroment a máme rovnaké názvy variables aj v collection tak sa nám prepíšu na tie čo máme definované v enviroment ak prepneme vpravo na no enviroment tak sa nám nastaví na variable s rovnakým názvom tá variable ktorá patrí ku collection\n    \n\n**PARAMS**\n\n- query parametre v URL napr.: ?email=[xxx@xxx.com](https://mailto:xxx@xxx.com)&userId=1\n    \n\n**HEADERS**\n\n- metadata poslane spolu s requestom napr.: Header s názvomContent-type: application/json hovorí o tom aký kontent posielam na server (v tomto prípade json), Header s názvom Accept: application/json hovorí o tom že žiadam odpoveď zo serveru tiež vo formáte json.\n    \n- neobsahuju hlavné dáta iba popisujú request\n    \n\n**BODY**\n\n- obsahuje dáta ktoré sa pošlú na server, napr.: json,file,form data,....\n    \n\n**SCRIPTS**\n\n- scripty ktoré môžu zbehnúť pred requestom alebo po, napr.: ulozenie access tokenu do enviromentu aby sme ho vedeli použiť pri ďalších requestoch\n    \n- sú to napr. testy ktoré mmôžu bežať pred requestom alebo po requeste\n    \n- vieme ich dať na celú collection/folder( ak máme nejaký test ktorý chceme aby bežal pri každom requeste) alebo ich vieme dať na konkrétny request keď je tam niečo špecialne\n    \n\n**RUNNER**\n\n- vieme spustiť všetky requesty+testy čo sú v collection/folderi\n    \n- vieme si nastavovať napríklad počet iterácii,....",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40008083"
+  },
+  "item": [
+    {
+      "name": "AI",
+      "item": [
+        {
+          "name": "GET Posts Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ── 1. Status code ──────────────────────────────────────────────────────────",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// ── 2. Content-Type is JSON ──────────────────────────────────────────────────",
+                  "pm.test(\"Content-Type is application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// ── 3. Response body is a non-empty array ────────────────────────────────────",
+                  "pm.test(\"Response is a non-empty array\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an(\"array\").that.is.not.empty;",
+                  "});",
+                  "",
+                  "// ── 4. Each post has required fields ────────────────────────────────────────",
+                  "pm.test(\"Each post has id, userId, title, and body\", function () {",
+                  "    const posts = pm.response.json();",
+                  "    posts.forEach(function (post) {",
+                  "        pm.expect(post).to.have.property(\"id\").that.is.a(\"number\");",
+                  "        pm.expect(post).to.have.property(\"userId\").that.is.a(\"number\");",
+                  "        pm.expect(post).to.have.property(\"title\").that.is.a(\"string\").and.not.empty;",
+                  "        pm.expect(post).to.have.property(\"body\").that.is.a(\"string\").and.not.empty;",
+                  "    });",
+                  "});",
+                  "",
+                  "// ── 5. id values are positive integers ──────────────────────────────────────",
+                  "pm.test(\"Post id values are positive integers\", function () {",
+                  "    const posts = pm.response.json();",
+                  "    posts.forEach(function (post) {",
+                  "        pm.expect(post.id).to.be.above(0);",
+                  "    });",
+                  "});",
+                  "",
+                  "// ── 6. Response time is acceptable ──────────────────────────────────────────",
+                  "pm.test(\"Response time is under 3000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Posts Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": 1,\r\n    \"title\": \"Learning Postman\",\r\n    \"body\": \"Trying to learn Postman from YOUTUBE\"\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Posts Copy",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": 1,\r\n    \"title\": \"Trying PUT Requests\",\r\n    \"body\": \"First try ???\"\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Posts Copy",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Learning Postman!!\"\r\n  }"
+            },
+            "url": {
+              "raw": "{{base_url}}/posts/10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 2xx\", function () {",
+              "    pm.response.to.be.success;",
+              "});",
+              "",
+              "pm.test(\"Response body is not empty\", function () {",
+              "    pm.expect(pm.response.text()).to.not.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DEMO PROJECT (https://dummyjson.com/)",
+      "item": [
+        {
+          "name": "POST Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.environment.set(\"access_token\", pm.response.json().accessToken);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"emilys\",\r\n    \"password\": \"emilyspass\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Logged In User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Products fetched\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products exists\", function(){\r",
+                  "    pm.expect(pm.response.json().products).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.environment.set(\"first_product_id\",pm.response.json().products[0].id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Single Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.environment.set(\"product_price\", pm.response.json().price);",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/{{first_product_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "{{first_product_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cart ID is not null\", function () {\r",
+                  "    pm.response.to.have.jsonBody('id');\r",
+                  "    pm.expect(pm.response.json().id).to.not.be.null;\r",
+                  "});\r",
+                  "\r",
+                  "pm.environment.set(\"cart_id\", pm.response.json().id);\r",
+                  "\r",
+                  "pm.test(\"Cart is not empty\", function () {\r",
+                  "    pm.response.to.have.jsonBody('products');\r",
+                  "    pm.expect(pm.response.json().products).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product ID in cart matches first_product_id\", function () {\r",
+                  "    pm.response.to.have.jsonBody('products[0].id');\r",
+                  "    pm.expect(pm.response.json().products[0].id).to.equal(parseInt(pm.environment.get(\"first_product_id\")));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product price in cart matches product_price\", function () {\r",
+                  "    pm.response.to.have.jsonBody('products[0].price');\r",
+                  "    pm.expect(pm.response.json().products[0].price).to.equal(parseFloat(pm.environment.get(\"product_price\")));\r",
+                  "    });\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": 1,\r\n    \"products\": [\r\n        {\r\n            \"id\": {{first_product_id}},\r\n            \"quantity\": 4\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/carts/add",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carts",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Cart Details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Cart contains products\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.products).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Cart total is above 0\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.total).to.be.above(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/carts/31",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carts",
+                "31"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "GET Cart Details",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/carts/{{cart_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "carts",
+                    "{{cart_id}}"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "",
+              "header": [],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BASIC",
+      "item": [
+        {
+          "name": "GET Posts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ── 1. Status code ──────────────────────────────────────────────────────────",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// ── 2. Content-Type is JSON ──────────────────────────────────────────────────",
+                  "pm.test(\"Content-Type is application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// ── 3. Response body is a non-empty array ────────────────────────────────────",
+                  "pm.test(\"Response is a non-empty array\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an(\"array\").that.is.not.empty;",
+                  "});",
+                  "",
+                  "// ── 4. Each post has required fields ────────────────────────────────────────",
+                  "pm.test(\"Each post has id, userId, title, and body\", function () {",
+                  "    const posts = pm.response.json();",
+                  "    posts.forEach(function (post) {",
+                  "        pm.expect(post).to.have.property(\"id\").that.is.a(\"number\");",
+                  "        pm.expect(post).to.have.property(\"userId\").that.is.a(\"number\");",
+                  "        pm.expect(post).to.have.property(\"title\").that.is.a(\"string\").and.not.empty;",
+                  "        pm.expect(post).to.have.property(\"body\").that.is.a(\"string\").and.not.empty;",
+                  "    });",
+                  "});",
+                  "",
+                  "// ── 5. id values are positive integers ──────────────────────────────────────",
+                  "pm.test(\"Post id values are positive integers\", function () {",
+                  "    const posts = pm.response.json();",
+                  "    posts.forEach(function (post) {",
+                  "        pm.expect(post.id).to.be.above(0);",
+                  "    });",
+                  "});",
+                  "",
+                  "// ── 6. Response time is acceptable ──────────────────────────────────────────",
+                  "pm.test(\"Response time is under 3000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Posts",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": 1,\r\n    \"title\": \"Learning Postman\",\r\n    \"body\": \"Trying to learn Postman from YOUTUBE\"\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Posts",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": 1,\r\n    \"title\": \"Trying PUT Requests\",\r\n    \"body\": \"First try ???\"\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Posts",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Learning Postman!!\"\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts/10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Posts",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Learning Postman!!\"\r\n  }"
+            },
+            "url": {
+              "raw": "{{base_url}}/posts/10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    }
+  ]
+}
