@@ -12,7 +12,6 @@ class LoginPage:
         self.login_button = page.locator("[data-test=\"login-button\"]")
         self.error = page.locator("[data-test=\"error\"]")
 
-
     def open(self):
         self.page.goto(self.URL)
 
