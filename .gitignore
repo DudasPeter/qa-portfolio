@@ -4,3 +4,4 @@ __pycache__/
 playwright-saucedemo/.venv/
 playwright-saucedemo/reports/
 playwright-saucedemo/test-results/
+playwright-saucedemo/pytestdebug.log
