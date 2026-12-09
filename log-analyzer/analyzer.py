@@ -2,10 +2,12 @@ def analyze_log(file_path):
     error_count = 0
     warn_count = 0
     info_count = 0
+    line_counter = 0
 
     with open(file_path) as file:
         for line in file:
             parts = line.split()
+            line_counter +=1
 
             if len(parts) <= 2:
                 continue 
